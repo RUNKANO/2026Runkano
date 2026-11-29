@@ -39,7 +39,7 @@ public class FlowerIntake {
         return infinite(()->{
             switch (mode) {
                 case UP:
-                    setPosition(0);
+                    setPosition(-.1);
                     telemetry.addLine("Flower Position Up");
                     break;
                 case DOWN:

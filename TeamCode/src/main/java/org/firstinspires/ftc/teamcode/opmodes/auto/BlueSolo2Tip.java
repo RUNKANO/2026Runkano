@@ -29,55 +29,59 @@ public class BlueSolo2Tip extends RobotOpMode {
     private final PoseFactory poseFactory = PoseFactory.degrees();
 
 
-    private final Pose start = poseFactory.of(108.75, 133.75, 90);
-    private final Pose cycle1 = poseFactory.of(118.5, 118, 90);
-    private final Pose garden = poseFactory.of(131.75, 131.75, 90);
-    private final Pose t2Cycle1 = poseFactory.of(94.75, 22, -90);
-    private final Pose t2Cycle1Control1 = poseFactory.of(103.75, 131.75, 0);
-    private final Pose t2Cycle1Control2 = poseFactory.of(120.75, 24, 0);
-    private final Pose t2Cycle1Segment1Heading = poseFactory.of(94.75, 22, 90);
-    private final Pose t2Cycle1Segment2Start = poseFactory.of(94.75, 22, 90);
-    private final Pose t2Cycle1Segment2End = poseFactory.of(94.75, 22, 270);
-    private final Pose t2Cycle1Segment3Heading = poseFactory.of(94.75, 22, -90);
-    private final Pose flowerIntakeCycle2 = poseFactory.of(94.75, 14, 270);
-    private final Pose flowerIntake2 = poseFactory.of(129.75, 95, 0);
-    private final Pose flowerIntake2Control1 = poseFactory.of(117.75, 20, 0);
-    private final Pose flowerIntake2Control2 = poseFactory.of(101.75, 95, 0);
-    private final Pose flowerIntake2Segment1Heading = poseFactory.of(129.75, 95, 270);
-    private final Pose flowerIntake2Segment2Start = poseFactory.of(129.75, 95, -90);
-    private final Pose flowerIntake2Segment2End = poseFactory.of(129.75, 95, 0);
-    private final Pose flowerIntake2Segment3Heading = poseFactory.of(129.75, 95, 0);
-    private final Pose insuranceCycle = poseFactory.of(106.75, 25, 0);
-    private final Pose insuranceCycleControl1 = poseFactory.of(108.7411, 79, 0);
-    private final Pose park = poseFactory.of(124.75, 54.75, 0);
-    private final Pose parkControl1 = poseFactory.of(105.75, 54.75, 0);
+    private final Pose start = poseFactory.of(86.75, 133.75, 90);
+    private final Pose gardP1 = poseFactory.of(122.75, 127.75, -270);
+    private final Pose gard = poseFactory.of(132, 132, -270);
+    private final Pose cy1p1 = poseFactory.of(104.75, 28.75, -270);
+    private final Pose cy1 = poseFactory.of(94.75, 22.75, -90);
+    private final Pose ficy2 = poseFactory.of(94.75, 12.75, -90);
+    private final Pose fi2p1 = poseFactory.of(104.75, 29, -90);
+    private final Pose fi2 = poseFactory.of(128, 94, 0);
+    private final Pose cy3p1 = poseFactory.of(104.75, 28.75, 0);
+    private final Pose cy3 = poseFactory.of(94.75, 22.75, -90);
+    private final Pose parkp1 = poseFactory.of(115.75, 51.75, -90);
+    private final Pose park = poseFactory.of(126.75, 51.75, -90);
     private Command autoRoutine() {
 
         return sequential(
+                robot.flowerIntake.down(),
                 instant(() -> robot.flywheel.setTarget(2240)),
                 instant(robot.flywheel::turnOn),
-                instant(()->robot.turret.turretToPos((double)110/250)),
-                waitMs(300),
-                follow(follower, cycle1()),
+                instant(()->robot.turret.turretToPos((double)65/250)),
+                waitMs(700),
                 fire(),
-                follow(follower, garden()),
-                instant(()->robot.turret.turretToPos((double)80/250)),
-                follow(follower, t2Cycle1()),
+                follow(follower, gardP1()),
+                follow(follower, gard()),
+                waitMs(400),
+                robot.intake.off(),
+                instant(()->robot.turret.turretToPos((double)50/250)),
+                follow(follower, cy1p1()),
+                follow(follower, cy1()),
+                robot.flowerIntake.down(),
                 fire(),
-                instant(()->robot.flowerIntake.down()),
-                follow(follower, flowerIntakeCycle2()),
+                follow(follower, ficy2()),
+                waitMs(500),
                 fire(),
-                follow(follower, flowerIntake2()),
-                follow(follower, insuranceCycle()),
-                instant(()->robot.turret.turretToPos(1-(double)130/250)),
+                follow(follower, fi2p1()),
+                robot.intake.off(),
+                robot.intake.on(),
+                follow(follower, fi2()),
+                waitMs(1000),
+                robot.intake.off(),
+                follow(follower, cy3p1()),
+                robot.flowerIntake.up(),
+                follow(follower, cy3()),
                 fire(),
-                follow(follower, park())
+                robot.intake.off(),
+                follow(follower, parkp1()),
+                follow(follower, park()),
+                instant(robot.flywheel::turnOff)
         );
     }
     private Command fire() {
         return sequential(
-                robot.intake.fire(),
                 instant(robot.blocker::unblock),
+                robot.intake.fire(),
                 waitMs(500),
                 instant(robot.blocker::block),
                 robot.intake.on()
@@ -86,13 +90,11 @@ public class BlueSolo2Tip extends RobotOpMode {
     @Override
     public void init() {
         super.init();
-
         robot.blocker.block();
-
+        robot.flowerIntake.up();
         follower = Constants.create(hardwareMap);
         follower.setPose(start);
         follower.update();
-
     }
 
     @Override
@@ -100,12 +102,15 @@ public class BlueSolo2Tip extends RobotOpMode {
         schedule(autoRoutine());
     }
 
+
     @Override
     public void loop() {
-
         follower.update();
         Scheduler.execute();
-
+        Pose robotPose = follower.pose();
+        telemetry.addData("X: ", robotPose.x());
+        telemetry.addData("Y: ", robotPose.y());
+        telemetry.update();
     }
 
     @Override
@@ -115,32 +120,48 @@ public class BlueSolo2Tip extends RobotOpMode {
         //we can add any other end state things to OpModeStorage and then also save them at this point if we need any? Probably will be useful for turret position
     }
 
-    public Path cycle1() {
-        return Paths.line(start, cycle1).constant(cycle1);
+    public Path gardP1() {
+        return Paths.line(start, gardP1).constant(gardP1);
     }
 
-    public Path garden() {
-        return Paths.line(cycle1, garden).constant(garden);
+    public Path gard() {
+        return Paths.line(gardP1, gard).constant(gard);
     }
 
-    public Path t2Cycle1() {
-        return Paths.curve(garden, t2Cycle1Control1, t2Cycle1Control2, t2Cycle1).heading(Interpolator.piecewise().until(0.25, Interpolator.constant(t2Cycle1Segment1Heading)).until(0.75, Interpolator.linear(t2Cycle1Segment2Start, t2Cycle1Segment2End)).until(1, Interpolator.constant(t2Cycle1Segment3Heading)));
+    public Path cy1p1() {
+        return Paths.line(gard, cy1p1).constant(cy1p1);
     }
 
-    public Path flowerIntakeCycle2() {
-        return Paths.line(t2Cycle1, flowerIntakeCycle2).constant(flowerIntakeCycle2);
+    public Path cy1() {
+        return Paths.line(cy1p1, cy1).constant(cy1);
     }
 
-    public Path flowerIntake2() {
-        return Paths.curve(flowerIntakeCycle2, flowerIntake2Control1, flowerIntake2Control2, flowerIntake2).heading(Interpolator.piecewise().until(0.25, Interpolator.constant(flowerIntake2Segment1Heading)).until(0.75, Interpolator.linear(flowerIntake2Segment2Start, flowerIntake2Segment2End)).until(1, Interpolator.constant(flowerIntake2Segment3Heading)));
+    public Path ficy2() {
+        return Paths.line(cy1, ficy2).constant(ficy2);
     }
 
-    public Path insuranceCycle() {
-        return Paths.curve(flowerIntake2, insuranceCycleControl1, insuranceCycle).constant(insuranceCycle);
+    public Path fi2p1() {
+        return Paths.line(ficy2, fi2p1).constant(fi2p1);
+    }
+
+    public Path fi2() {
+        return Paths.line(fi2p1, fi2).constant(fi2);
+    }
+
+    public Path cy3p1() {
+        return Paths.line(fi2, cy3p1).constant(cy3p1);
+    }
+
+    public Path cy3() {
+        return Paths.line(cy3p1, cy3).constant(cy3);
+    }
+
+    public Path parkp1() {
+        return Paths.line(cy3, parkp1).constant(parkp1);
     }
 
     public Path park() {
-        return Paths.curve(insuranceCycle, parkControl1, park).constant(park);
+        return Paths.line(parkp1, park).constant(park);
     }
 }
 

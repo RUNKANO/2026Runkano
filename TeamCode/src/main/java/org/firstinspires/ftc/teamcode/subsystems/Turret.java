@@ -48,7 +48,6 @@ public class Turret {
         telemetry = robot.telemetry;
 
         turretAngleCWDeg = 0; //start pointed forward
-        turretToPos(TURRET_FORWARD_SERVO_POS);
     }
 
     public void turretToPos(double position){
@@ -151,6 +150,9 @@ public class Turret {
 
     public void disableTracking() {
         tracking = false;
+    }
+    public void toggleTracking(){
+        tracking = !tracking;
     }
 
     //set the target AND start tracking it in one call
