@@ -51,13 +51,19 @@ public class LM1TeleOp extends RobotOpMode {
 
         if(gamepad1.rightTriggerWasPressed()) robot.intake.on().schedule();
         if(gamepad1.rightTriggerWasReleased()) robot.intake.off().schedule();
-        if(gamepad1.dpadLeftWasPressed()) robot.intake.reverse().schedule();
-        if(gamepad1.dpadLeftWasReleased()) robot.intake.off().schedule();
+        if(gamepad1.dpadLeftWasPressed()){
+            robot.blocker.unblock();
+            robot.intake.reverse().schedule();
+        }
+        if(gamepad1.dpadLeftWasReleased()){
+            robot.blocker.block();
+            robot.intake.off().schedule();
+        }
 
-        if(gamepad1.aWasPressed()) robot.turret.turretToPos(.02);
-        if(gamepad1.xWasPressed()) robot.turret.turretToPos(((double)90/250));
-        if(gamepad1.yWasPressed()) robot.turret.turretToPos(((double)135/250));
-        if(gamepad1.rightBumperWasPressed()) robot.turret.enableTracking();
+        if(gamepad1.aWasPressed()) robot.turret.turretToPos(.98);
+        if(gamepad1.xWasPressed()) robot.turret.turretToPos(((double)160/250));
+        if(gamepad1.yWasPressed()) robot.turret.turretToPos(((double)115/250));
+        if(gamepad1.rightBumperWasPressed()) robot.turret.toggleTracking();
         
         if(gamepad1.leftTriggerWasPressed()) {
             robot.blocker.unblock();
