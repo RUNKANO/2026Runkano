@@ -85,7 +85,8 @@ public class LM1TeleOp extends RobotOpMode {
 
         if(gamepad1.startWasPressed() && OpModeStorage.red){
             robot.turret.relocalizeToRedGarden();
-        }else if(gamepad1.startWasPressed()){
+        }
+        if(gamepad1.startWasPressed()&& !OpModeStorage.red){
             robot.turret.relocalizeToBlueGarden();
         }
 
@@ -98,6 +99,7 @@ public class LM1TeleOp extends RobotOpMode {
         Scheduler.execute();
 
         Pose robotPose = robot.turret.follower.pose();
+        telemetry.addData("Red Alliance", OpModeStorage.red);
         telemetry.addData("Robot X", robotPose.x());
         telemetry.addData("Robot Y", robotPose.y());
         telemetry.addData("Robot Heading", Math.toDegrees(robotPose.heading()));

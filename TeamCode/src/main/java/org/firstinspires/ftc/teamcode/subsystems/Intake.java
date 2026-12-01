@@ -65,7 +65,7 @@ public class Intake {
         slowMode = false;
     }
     public void setPower(double power){
-        intakeMotor1.setVelocity(power*2500);
+        intakeMotor2.setVelocity(power*2500);
     }
     public void firePower(double power){
         intakeMotor1.setVelocity(power*2500);
@@ -87,7 +87,7 @@ public class Intake {
                     setPower(fastPower);
                     break;
                 case OFF:
-                    setPower(offPower);
+                    firePower(offPower);
                     break;
                 case REVERSE:
                     reversePower(reversePower);
