@@ -20,7 +20,7 @@ public class Intake {
     public static double servoPower = 1;
     public static double offPower = 0;
     public static double reversePower = 1;
-    public static double shortReverseTimeMs = 5000;
+    public static double shortReverseTimeMs = 500;
 
     private final DcMotorEx intakeMotor1, intakeMotor2;
 
@@ -66,7 +66,6 @@ public class Intake {
     }
     public void setPower(double power){
         intakeMotor1.setVelocity(power*2500);
-        intakeMotor2.setVelocity(power*2500);
     }
     public void firePower(double power){
         intakeMotor1.setVelocity(power*2500);
@@ -97,7 +96,7 @@ public class Intake {
 
             telemetry.addData("Intake 1 Milliamps", intakeMotor1.getCurrent(CurrentUnit.MILLIAMPS));
             telemetry.addData("Intake 2 Milliamps", intakeMotor2.getCurrent(CurrentUnit.MILLIAMPS));
-            telemetry.addData("Intake Velocity", intakeMotor1.getVelocity());
+            telemetry.addData("Total Intake Milliamps", intakeMotor1.getCurrent(CurrentUnit.MILLIAMPS)+intakeMotor2.getCurrent(CurrentUnit.MILLIAMPS));
         });
     }
 
