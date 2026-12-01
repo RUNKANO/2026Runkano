@@ -20,22 +20,22 @@ public class Turret {
     private final Telemetry telemetry;
     private static final double MM_TO_IN = 1.0 / 25.4;
     // turret's offset from the robot's center along the robot's FORWARD axis (inches, +forward)
-    public static double TURRET_OFFSET_FORWARD_IN = -25 * MM_TO_IN;
+    private static final double TURRET_OFFSET_FORWARD_IN = -25 * MM_TO_IN;
     // turret's offset from the robot's center along the robot's LATERAL axis (inches, +left)
-    public static double TURRET_OFFSET_LATERAL_IN = 0 * MM_TO_IN;
-    public double turretAngleCWDeg;
-    public static double TURRET_FORWARD_SERVO_POS = 0;
-    public static double TURRET_TOTAL_TRAVEL_DEG = 250;
-    public static boolean TURRET_CW_POSITIVE = false;
-    public static Pose TRACK_TARGET_DEFAULT = new Pose(135, 142, 0);
-    public static Pose RED_HIVE_GARDEN = new Pose(57, 52, 0);
-    public static Pose RED_HIVE_FLOWER = new Pose(58, 88, 0);
-    public static Pose BLUE_HIVE_GARDEN = new Pose(84, 52, 0);
-    public static Pose BLUE_HIVE_FLOWER = new Pose(84, 88, 0);
-    public static Pose RELOCALIZATION_RED_GARDEN = new Pose(9, 9, 270);
-    public static Pose RELOCALIZATION_BLUE_GARDEN = new Pose(135, 135, 90);
-    public double trackTargetX;
-    public double trackTargetY;
+    private static final double TURRET_OFFSET_LATERAL_IN = 0 * MM_TO_IN;
+    private final double turretAngleCWDeg;
+    private static final double TURRET_FORWARD_SERVO_POS = 0;
+    private static final double TURRET_TOTAL_TRAVEL_DEG = 250;
+    private static final boolean TURRET_CW_POSITIVE = false;
+    private static final Pose TRACK_TARGET_DEFAULT = new Pose(71, 71, 0);
+    private static final Pose RED_HIVE_GARDEN = new Pose(57, 52, 0);
+    private static final Pose RED_HIVE_FLOWER = new Pose(58, 88, 0);
+    private static final Pose BLUE_HIVE_GARDEN = new Pose(84, 52, 0);
+    private static final Pose BLUE_HIVE_FLOWER = new Pose(84, 88, 0);
+    private static final Pose RELOCALIZATION_RED_GARDEN = new Pose(9, 9, 270);
+    private static final Pose RELOCALIZATION_BLUE_GARDEN = new Pose(135, 135, 90);
+    private double trackTargetX;
+    private double trackTargetY;
     Pose trackTarget = TRACK_TARGET_DEFAULT;
     public Follower follower;
     public boolean targetInDeadZone = false;
@@ -57,14 +57,14 @@ public class Turret {
     ///
     /// Angle Servo Conversions
     ///
-    public double angleCWDegToServoPos(double angleCWDeg) {
+    private double angleCWDegToServoPos(double angleCWDeg) {
         double normalized = angleCWDeg / TURRET_TOTAL_TRAVEL_DEG; // 0 at forward, 1 at full travel
         return TURRET_CW_POSITIVE
                 ? TURRET_FORWARD_SERVO_POS - normalized
                 : TURRET_FORWARD_SERVO_POS + normalized;
     }
 
-    public double servoPosToAngleCWDeg(double servoPos) {
+    private double servoPosToAngleCWDeg(double servoPos) {
         double normalized = TURRET_CW_POSITIVE
                 ? TURRET_FORWARD_SERVO_POS - servoPos
                 : servoPos - TURRET_FORWARD_SERVO_POS;
@@ -85,7 +85,7 @@ public class Turret {
         return wrapped < 0 ? wrapped + 360.0 : wrapped;
     }
 
-    public double resolveWraparound(double rawAngleCWDeg, double currentAngleCWDeg) {
+    private double resolveWraparound(double rawAngleCWDeg, double currentAngleCWDeg) {
         double best = Double.NaN;
         double bestDist = Double.POSITIVE_INFINITY;
 
@@ -113,7 +113,7 @@ public class Turret {
     }
 
     // clockwise angle between TURRETS pos and target
-    public double robotRelativeBearingRadTo(Pose target) {
+    private double robotRelativeBearingRadTo(Pose target) {
         if (follower == null) return 0;
         Pose robotPose = follower.pose();
         double heading = robotPose.heading();
@@ -131,7 +131,7 @@ public class Turret {
         return normalizeRadians(bearingFieldRad - heading);
     }
 
-    public double computeServoPositionForFieldPoint(Pose target) {
+    private double computeServoPositionForFieldPoint(Pose target) {
         double robotRelativeCCWDeg = Math.toDegrees(robotRelativeBearingRadTo(target));
         double rawAngleCWDeg = normalizeDegrees0to360(-robotRelativeCCWDeg);
         double resolvedAngleCWDeg = resolveWraparound(rawAngleCWDeg, turretAngleCWDeg);
