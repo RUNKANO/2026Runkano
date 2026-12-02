@@ -32,8 +32,8 @@ public class Turret {
     private static final Pose RED_HIVE_FLOWER = new Pose(58, 88, 0);
     private static final Pose BLUE_HIVE_GARDEN = new Pose(84, 52, 0);
     private static final Pose BLUE_HIVE_FLOWER = new Pose(84, 88, 0);
-    private static final Pose RELOCALIZATION_RED_GARDEN = new Pose(9, 9, 270);
-    private static final Pose RELOCALIZATION_BLUE_GARDEN = new Pose(135, 135, 90);
+    private static final Pose RELOCALIZATION_RED_GARDEN = new Pose(9, 9, Math.toRadians(270));
+    private static final Pose RELOCALIZATION_BLUE_GARDEN = new Pose(135, 135, Math.toRadians(90));
     private double trackTargetX;
     private double trackTargetY;
     Pose trackTarget = TRACK_TARGET_DEFAULT;
@@ -51,8 +51,8 @@ public class Turret {
     }
 
     public void turretToPos(double position){
-        turretServo1.setPosition(1-position);
-        turretServo2.setPosition(1-position);
+        turretServo1.setPosition(position);
+        turretServo2.setPosition(position);
     }
     ///
     /// Angle Servo Conversions
@@ -201,13 +201,16 @@ public class Turret {
         return infinite(()-> {
             trackTargetX = trackTarget.x();
             trackTargetY = trackTarget.y();
-
+            Pose robotPose = follower.pose();
             if (tracking && follower != null) {
                 turretToPos(computeServoPositionForFieldPoint(trackTarget));
             }
 
             telemetry.addData("Target X", trackTargetX);
             telemetry.addData("Target Y", trackTargetY);
+            telemetry.addData("Robot X", robotPose.x());
+            telemetry.addData("Robot Y", robotPose.y());
+            telemetry.addData("Robot Heading", Math.toDegrees(robotPose.heading()));
             telemetry.addData("Tracked Position", computeServoPositionForFieldPoint(trackTarget));
             telemetry.addData("tracking",tracking);
         });

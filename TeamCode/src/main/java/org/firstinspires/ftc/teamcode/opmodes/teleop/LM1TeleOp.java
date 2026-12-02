@@ -89,7 +89,6 @@ public class LM1TeleOp extends RobotOpMode {
         if(gamepad1.startWasPressed()&& !OpModeStorage.red){
             robot.turret.relocalizeToBlueGarden();
         }
-
         //in case of alliance being saved incorrectly or for testing
         if(gamepad2.yWasPressed()) OpModeStorage.red = !OpModeStorage.red;
 
@@ -98,11 +97,8 @@ public class LM1TeleOp extends RobotOpMode {
         robot.turret.follower.update();
         Scheduler.execute();
 
-        Pose robotPose = robot.turret.follower.pose();
+
         telemetry.addData("Red Alliance", OpModeStorage.red);
-        telemetry.addData("Robot X", robotPose.x());
-        telemetry.addData("Robot Y", robotPose.y());
-        telemetry.addData("Robot Heading", Math.toDegrees(robotPose.heading()));
         telemetry.addData("Flywheel Velocity Target", robot.flywheel.target);
     }
 }
