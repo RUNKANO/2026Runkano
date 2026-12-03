@@ -44,17 +44,15 @@ public class BlueSolo2Tip extends RobotOpMode {
     private Command autoRoutine() {
 
         return sequential(
-                robot.flowerIntake.down(),
                 instant(() -> robot.flywheel.setTarget(2240)),
                 instant(robot.flywheel::turnOn),
-                instant(()->robot.turret.turretToPos((double)65/250)),
+                instant(()->robot.turret.turretToPos((double)180/250)),
                 waitMs(700),
                 fire(),
                 follow(follower, gardP1()),
                 follow(follower, gard()),
-                waitMs(400),
-                robot.intake.off(),
-                instant(()->robot.turret.turretToPos((double)50/250)),
+                waitMs(300),
+                instant(()->robot.turret.turretToPos((double)200/250)),
                 follow(follower, cy1p1()),
                 follow(follower, cy1()),
                 robot.flowerIntake.down(),
@@ -62,8 +60,8 @@ public class BlueSolo2Tip extends RobotOpMode {
                 follow(follower, ficy2()),
                 waitMs(500),
                 fire(),
-                follow(follower, fi2p1()),
                 robot.intake.off(),
+                follow(follower, fi2p1()),
                 robot.intake.on(),
                 follow(follower, fi2()),
                 waitMs(1000),
@@ -73,9 +71,9 @@ public class BlueSolo2Tip extends RobotOpMode {
                 follow(follower, cy3()),
                 fire(),
                 robot.intake.off(),
+                instant(robot.flywheel::turnOff),
                 follow(follower, parkp1()),
-                follow(follower, park()),
-                instant(robot.flywheel::turnOff)
+                follow(follower, park())
         );
     }
     private Command fire() {
