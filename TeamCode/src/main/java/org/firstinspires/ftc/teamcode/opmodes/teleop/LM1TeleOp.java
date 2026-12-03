@@ -17,8 +17,8 @@ import com.qualcomm.robotcore.util.Range;
 @TeleOp(name = "LM1 Teleop", group = "League Meet 1")
 @Config
 public class LM1TeleOp extends RobotOpMode {
-    private static final double kP = .07;
-    private static final double ANGLE_TOLERANCE_RADS = .02;
+    private static final double kP = .1;
+    private static final double ANGLE_TOLERANCE_RADS = .01;
 
     @Override
     public void init(){
