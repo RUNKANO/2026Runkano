@@ -1,6 +1,8 @@
 package org.firstinspires.ftc.teamcode.opmodes.teleop;
 
 
+import static com.sun.tools.javac.jvm.ByteCodes.error;
+
 import com.acmerobotics.dashboard.config.Config;
 import com.pedropathing.follower.Follower;
 import com.pedropathing.ivy.Scheduler;
@@ -17,7 +19,7 @@ import com.qualcomm.robotcore.util.Range;
 @TeleOp(name = "LM1 Teleop", group = "League Meet 1")
 @Config
 public class LM1TeleOp extends RobotOpMode {
-    private static final double kP = .1;
+    private static final double kP =1.7;
     private static final double ANGLE_TOLERANCE_RADS = .01;
 
     @Override
@@ -48,7 +50,7 @@ public class LM1TeleOp extends RobotOpMode {
             double error = (Math.atan2(robot.turret.trackTarget.y() - robot.turret.follower.pose().y(), robot.turret.trackTarget.x() - robot.turret.follower.pose().x()) + Math.PI) - robot.turret.follower.pose().heading();
 
             if(error > Math.abs(ANGLE_TOLERANCE_RADS)){
-                rotate = -error * kP;
+                rotate = error * kP;
             }else{
                 robot.blocker.unblock();
                 robot.intake.fire().schedule();
@@ -70,7 +72,7 @@ public class LM1TeleOp extends RobotOpMode {
             robot.intake.off().schedule();
         }
 
-        if(gamepad1.aWasPressed()) robot.turret.turretToPos(.98);
+        if(gamepad1.aWasPressed()) robot.turret.turretToPos(0);
         if(gamepad1.xWasPressed()) robot.turret.turretToPos(((double)160/250));
         if(gamepad1.yWasPressed()) robot.turret.turretToPos(((double)115/250));
         if(gamepad1.rightBumperWasPressed()) robot.turret.toggleTracking();
@@ -98,7 +100,7 @@ public class LM1TeleOp extends RobotOpMode {
         robot.turret.follower.update();
         Scheduler.execute();
 
-
+        telemetry.addData("error: ", error);
         telemetry.addData("Red Alliance", OpModeStorage.red);
         telemetry.addData("Flywheel Velocity Target", robot.flywheel.target);
     }
