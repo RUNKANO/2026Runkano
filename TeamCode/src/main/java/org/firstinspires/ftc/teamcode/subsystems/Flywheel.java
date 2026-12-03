@@ -17,7 +17,7 @@ import org.firstinspires.ftc.teamcode.robot.Robot;
 public class Flywheel {
     private final DcMotorEx flywheelMotor;
     private final Telemetry telemetry;
-    public double target = 2200;
+    public double target = 2160;
     private boolean on = false;
     public static int velocityTolerance = 80;
     public Flywheel(Robot robot){
