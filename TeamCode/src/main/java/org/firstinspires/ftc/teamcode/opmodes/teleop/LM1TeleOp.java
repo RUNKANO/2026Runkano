@@ -12,11 +12,13 @@ import org.firstinspires.ftc.teamcode.pedro.Constants;
 import org.firstinspires.ftc.teamcode.robot.RobotOpMode;
 import com.pedropathing.drivetrain.DrivePowers;
 import com.pedropathing.follower.ManualDrive;
+import com.qualcomm.robotcore.util.Range;
 
 @TeleOp(name = "LM1 Teleop", group = "League Meet 1")
 @Config
 public class LM1TeleOp extends RobotOpMode {
-    private boolean fCentric = false;
+    private static final double kP = .07;
+    private static final double ANGLE_TOLERANCE_RADS = .02;
 
     @Override
     public void init(){
@@ -37,16 +39,24 @@ public class LM1TeleOp extends RobotOpMode {
     public void loop(){
 
         //fix this for whichever side the red and blue are on for field centric before using and the last one is robot centric for if field centric gets off
-        if(OpModeStorage.red && fCentric){
-            DrivePowers powers = ManualDrive.fieldCentric(-gamepad1.left_stick_y, -gamepad1.left_stick_x, -gamepad1.right_stick_x, robot.turret.follower.pose().heading());
-            ManualDrive.driveOrHold(robot.turret.follower, powers);
-            robot.turret.follower.manual(powers);
-        }else if(fCentric){
-            DrivePowers powers = ManualDrive.fieldCentric(gamepad1.left_stick_y, gamepad1.left_stick_x, -gamepad1.right_stick_x, robot.turret.follower.pose().heading());
-            ManualDrive.driveOrHold(robot.turret.follower, powers);
-            robot.turret.follower.manual(powers);
-        }else{
-            robot.turret.follower.manual(-gamepad1.left_stick_y, -gamepad1.left_stick_x, -gamepad1.right_stick_x);
+        double forward = -gamepad1.left_stick_y;
+        double strafe = -gamepad1.left_stick_x;
+        double rotate = -gamepad1.right_stick_x;
+
+        if(gamepad1.left_trigger>.3){
+            //error in heading in radians
+            double error = (Math.atan2(robot.turret.trackTarget.y() - robot.turret.follower.pose().y(), robot.turret.trackTarget.x() - robot.turret.follower.pose().x()) + Math.PI) - robot.turret.follower.pose().heading();
+
+            if(error > Math.abs(ANGLE_TOLERANCE_RADS)){
+                rotate = -error * kP;
+            }else{
+                robot.blocker.unblock();
+                robot.intake.fire().schedule();
+            }
+        }
+        if (gamepad1.leftTriggerWasReleased()) {
+            robot.blocker.block();
+            if(!(gamepad1.right_trigger > .15)) robot.intake.off().schedule();
         }
 
         if(gamepad1.rightTriggerWasPressed()) robot.intake.on().schedule();
@@ -64,15 +74,6 @@ public class LM1TeleOp extends RobotOpMode {
         if(gamepad1.xWasPressed()) robot.turret.turretToPos(((double)160/250));
         if(gamepad1.yWasPressed()) robot.turret.turretToPos(((double)115/250));
         if(gamepad1.rightBumperWasPressed()) robot.turret.toggleTracking();
-        
-        if(gamepad1.leftTriggerWasPressed()) {
-            robot.blocker.unblock();
-            robot.intake.fire().schedule();
-        }
-        if (gamepad1.leftTriggerWasReleased()) {
-            robot.blocker.block();
-            if(!(gamepad1.right_trigger > .15)) robot.intake.off().schedule();
-        }
 
         if(gamepad1.leftBumperWasPressed()) robot.flowerIntake.toggle().schedule();
 
@@ -81,7 +82,6 @@ public class LM1TeleOp extends RobotOpMode {
 
         if(gamepad1.bWasPressed()) robot.flywheel.toggle();
 
-        if(gamepad1.backWasPressed()) fCentric = !fCentric;
 
         if(gamepad1.startWasPressed() && OpModeStorage.red){
             robot.turret.relocalizeToRedGarden();
@@ -94,6 +94,7 @@ public class LM1TeleOp extends RobotOpMode {
 
         if(gamepad2.aWasPressed()) robot.turret.swapHive();
 
+        robot.turret.follower.manual(forward, strafe, rotate);
         robot.turret.follower.update();
         Scheduler.execute();
 

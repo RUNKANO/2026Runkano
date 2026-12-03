@@ -36,7 +36,7 @@ public class Turret {
     private static final Pose RELOCALIZATION_BLUE_GARDEN = new Pose(135, 135, Math.toRadians(90));
     private double trackTargetX;
     private double trackTargetY;
-    Pose trackTarget = TRACK_TARGET_DEFAULT;
+    public Pose trackTarget = TRACK_TARGET_DEFAULT;
     public Follower follower;
     public boolean targetInDeadZone = false;
     private boolean tracking = false;
