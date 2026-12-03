@@ -19,7 +19,7 @@ import com.qualcomm.robotcore.util.Range;
 @TeleOp(name = "LM1 Teleop", group = "League Meet 1")
 @Config
 public class LM1TeleOp extends RobotOpMode {
-    private static final double kP =1.7;
+    private static final double kP =.25;
     private static final double ANGLE_TOLERANCE_RADS = .01;
 
     @Override
@@ -47,10 +47,14 @@ public class LM1TeleOp extends RobotOpMode {
 
         if(gamepad1.left_trigger>.3){
             //error in heading in radians
-            double error = (Math.atan2(robot.turret.trackTarget.y() - robot.turret.follower.pose().y(), robot.turret.trackTarget.x() - robot.turret.follower.pose().x()) + Math.PI) - robot.turret.follower.pose().heading();
-
-            if(error > Math.abs(ANGLE_TOLERANCE_RADS)){
-                rotate = error * kP;
+            double error = (Math.atan2(robot.turret.trackTarget.y() - robot.turret.follower.pose().y(), robot.turret.trackTarget.x() - robot.turret.follower.pose().x())+Math.PI) - robot.turret.follower.pose().heading();
+            if(error>Math.PI){
+                error -= Math.PI;
+            }else{
+                error += Math.PI;
+            }
+            if(Math.abs(error) > ANGLE_TOLERANCE_RADS){
+                rotate = error * kP+(Math.signum(error)*.07);
             }else{
                 robot.blocker.unblock();
                 robot.intake.fire().schedule();
@@ -72,7 +76,7 @@ public class LM1TeleOp extends RobotOpMode {
             robot.intake.off().schedule();
         }
 
-        if(gamepad1.aWasPressed()) robot.turret.turretToPos(0);
+        if(gamepad1.aWasPressed()) robot.turret.turretToPos(0.02);
         if(gamepad1.xWasPressed()) robot.turret.turretToPos(((double)160/250));
         if(gamepad1.yWasPressed()) robot.turret.turretToPos(((double)115/250));
         if(gamepad1.rightBumperWasPressed()) robot.turret.toggleTracking();
@@ -84,13 +88,13 @@ public class LM1TeleOp extends RobotOpMode {
 
         if(gamepad1.bWasPressed()) robot.flywheel.toggle();
 
-
+        if(gamepad1.startWasPressed()){
+            robot.turret.relocalizeToBlueGarden();
+        }
         if(gamepad1.startWasPressed() && OpModeStorage.red){
             robot.turret.relocalizeToRedGarden();
         }
-        if(gamepad1.startWasPressed()&& !OpModeStorage.red){
-            robot.turret.relocalizeToBlueGarden();
-        }
+
         //in case of alliance being saved incorrectly or for testing
         if(gamepad2.yWasPressed()) OpModeStorage.red = !OpModeStorage.red;
 
