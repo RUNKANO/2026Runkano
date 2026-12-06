@@ -47,7 +47,7 @@ public class LM1TeleOp extends RobotOpMode {
 
         if(gamepad1.left_trigger>.3){
             //error in heading in radians
-            double error = (Math.atan2(robot.turret.trackTarget.x() - robot.turret.follower.pose().x(), robot.turret.trackTarget.y() - robot.turret.follower.pose().y())) - robot.turret.follower.pose().heading();
+            double error = (Math.atan2(robot.turret.trackTarget.x() - robot.turret.follower.pose().x(), robot.turret.trackTarget.y() - robot.turret.follower.pose().y())+Math.PI) - robot.turret.follower.pose().heading();
             if(Math.abs(error) > ANGLE_TOLERANCE_RADS){
                 rotate = error * kP+(Math.signum(error)*.07);
             }else{
