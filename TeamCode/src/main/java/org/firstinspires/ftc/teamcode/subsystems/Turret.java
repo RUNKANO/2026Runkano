@@ -23,7 +23,7 @@ public class Turret {
     private static final double TURRET_OFFSET_FORWARD_IN = -25 * MM_TO_IN;
     // turret's offset from the robot's center along the robot's LATERAL axis (inches, +left)
     private static final double TURRET_OFFSET_LATERAL_IN = 0 * MM_TO_IN;
-    private final double turretAngleCWDeg;
+    private double turretAngleCWDeg;
     private static final double TURRET_FORWARD_SERVO_POS = 0;
     private static final double TURRET_TOTAL_TRAVEL_DEG = 250;
     private static final boolean TURRET_CW_POSITIVE = false;
@@ -133,7 +133,7 @@ public class Turret {
 
     private double computeServoPositionForFieldPoint(Pose target) {
         double robotRelativeCCWDeg = Math.toDegrees(robotRelativeBearingRadTo(target));
-        double rawAngleCWDeg = normalizeDegrees0to360(-robotRelativeCCWDeg);
+        double rawAngleCWDeg = normalizeDegrees0to360(robotRelativeCCWDeg);
         double resolvedAngleCWDeg = resolveWraparound(rawAngleCWDeg, turretAngleCWDeg);
         return angleCWDegToServoPos(resolvedAngleCWDeg);
     }
@@ -204,6 +204,7 @@ public class Turret {
             Pose robotPose = follower.pose();
             if (tracking && follower != null) {
                 turretToPos(computeServoPositionForFieldPoint(trackTarget));
+                turretAngleCWDeg = computeServoPositionForFieldPoint(trackTarget)*250;
             }
 
             telemetry.addData("Target X", trackTargetX);
@@ -211,7 +212,7 @@ public class Turret {
             telemetry.addData("Robot X", robotPose.x());
             telemetry.addData("Robot Y", robotPose.y());
             telemetry.addData("Robot Heading", Math.toDegrees(robotPose.heading()));
-            telemetry.addData("Tracked Position", computeServoPositionForFieldPoint(trackTarget));
+            telemetry.addData("Servo Tracked Position", computeServoPositionForFieldPoint(trackTarget));
             telemetry.addData("tracking",tracking);
         });
     }
