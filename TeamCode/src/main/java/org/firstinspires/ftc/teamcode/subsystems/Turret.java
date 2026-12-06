@@ -127,7 +127,7 @@ public class Turret {
                         TURRET_OFFSET_FORWARD_IN * Math.sin(heading) +
                         TURRET_OFFSET_LATERAL_IN * Math.cos(heading);
 
-        double bearingFieldRad = Math.atan2(target.y() - turretFieldY, target.x() - turretFieldX);
+        double bearingFieldRad = Math.atan2(target.x() - turretFieldX, target.y() - turretFieldY);
         return normalizeRadians(bearingFieldRad - heading);
     }
 
