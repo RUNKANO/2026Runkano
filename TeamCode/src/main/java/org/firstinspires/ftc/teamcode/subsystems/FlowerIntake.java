@@ -5,7 +5,6 @@ import static com.pedropathing.ivy.commands.Commands.infinite;
 import static com.pedropathing.ivy.commands.Commands.instant;
 
 import com.pedropathing.ivy.Command;
-import com.pedropathing.ivy.CommandBuilder;
 import com.qualcomm.robotcore.hardware.Servo;
 
 import org.firstinspires.ftc.robotcore.external.Telemetry;
@@ -32,9 +31,8 @@ public class FlowerIntake {
     public Command down(){
         return instant(()-> mode = Mode.DOWN);
     }
-    public Command toggle(){
-        return conditional(()-> mode == Mode.DOWN, up(), down());
-    }
+    public Command toggle = conditional(() -> mode == Mode.DOWN, up(), down());
+
     public Command periodic(){
         return infinite(()->{
             switch (mode) {

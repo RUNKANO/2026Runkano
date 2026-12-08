@@ -19,11 +19,11 @@ public class Flywheel {
     private final Telemetry telemetry;
     public double target = 2160;
     private boolean on = false;
-    public static int velocityTolerance = 80;
+    public static int velocityTolerance = 40;
     public Flywheel(Robot robot){
         flywheelMotor = robot.hardwareMap.get(DcMotorEx.class, "flywheel");
         flywheelMotor.setDirection(DcMotorSimple.Direction.FORWARD);
-        PIDFCoefficients pidfCoefficients = new PIDFCoefficients(62, 0, 0, 12);
+        PIDFCoefficients pidfCoefficients = new PIDFCoefficients(60, 0, 0, 12);
         flywheelMotor.setPIDFCoefficients(DcMotor.RunMode.RUN_USING_ENCODER, pidfCoefficients);
         telemetry = robot.telemetry;
     }
