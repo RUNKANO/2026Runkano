@@ -27,14 +27,22 @@ public class BlueSolo2Tip extends RobotOpMode {
     private final PoseFactory poseFactory = PoseFactory.degrees();
 
 
+
+
     private final Pose start = poseFactory.of(86.75, 133.75, 90);
     private final Pose gardP1 = poseFactory.of(122.75, 127.75, -270);
-    private final Pose gard = poseFactory.of(132, 132, -270);
+    private final Pose gard = poseFactory.of(133, 133, -270);
     private final Pose cy1p1 = poseFactory.of(104.75, 28.75, -270);
     private final Pose cy1 = poseFactory.of(94.75, 22.75, -90);
-    private final Pose ficy2 = poseFactory.of(94.75, 12.75, -90);
-    private final Pose fi2p1 = poseFactory.of(104.75, 29, -90);
-    private final Pose fi2 = poseFactory.of(128, 94, 0);
+    private final Pose ficy2 = poseFactory.of(94.75, 12.5, -90);
+    private final Pose fi1R = poseFactory.of(94.75,25,-90);
+    private final Pose fi1R2 = poseFactory.of(94.75,12.5,-90);
+    private final Pose fi2p1 = poseFactory.of(94.75, 20, -90);
+    private final Pose fi2 = poseFactory.of(127, 94, 0);
+    private final Pose fi2p1control1 = poseFactory.of(130, 22, 0);
+    private final Pose fi2p1control2 = poseFactory.of(104, 94.75, 0);
+    private final Pose fi2R = poseFactory.of(120,94,0);
+    private final Pose fi2R2 = poseFactory.of(129,94,0);
     private final Pose cy3p1 = poseFactory.of(104.75, 28.75, 0);
     private final Pose cy3 = poseFactory.of(94.75, 22.75, -90);
     private final Pose parkp1 = poseFactory.of(115.75, 51.75, -90);
@@ -44,35 +52,37 @@ public class BlueSolo2Tip extends RobotOpMode {
         return sequential(
                 instant(() -> robot.flywheel.setTarget(2240)),
                 instant(robot.flywheel::turnOn),
-                instant(()->robot.turret.turretToPos((double)180/250)),
-                waitMs(700),
+                instant(()->robot.turret.turretToPos((double)210/295)),
+                waitMs(2000),
                 fire(),
                 follow(robot.turret.follower, gardP1()),
                 follow(robot.turret.follower, gard()),
                 waitMs(300),
-                instant(()->robot.turret.turretToPos((double)200/250)),
+                instant(()->robot.turret.turretToPos((double)230/295)),
                 follow(robot.turret.follower, cy1p1()),
                 follow(robot.turret.follower, cy1()),
                 robot.flowerIntake.down(),
                 fire(),
                 follow(robot.turret.follower, ficy2()),
                 waitMs(500),
+                follow(robot.turret.follower, fi1R()),
+                follow(robot.turret.follower, fi1R2()),
                 fire(),
                 robot.intake.off(),
                 follow(robot.turret.follower, fi2p1()),
                 robot.intake.on(),
                 follow(robot.turret.follower, fi2()),
                 waitMs(1000),
-                robot.intake.off(),
+                follow(robot.turret.follower, fi2R()),
+                follow(robot.turret.follower, fi2R2()),
+                waitMs(1000),
                 follow(robot.turret.follower, cy3p1()),
-                robot.flowerIntake.up(),
                 follow(robot.turret.follower, cy3()),
                 fire(),
                 robot.intake.off(),
                 instant(robot.flywheel::turnOff),
                 follow(robot.turret.follower, parkp1()),
-                follow(robot.turret.follower, park())
-        );
+                follow(robot.turret.follower, park()));
     }
     private Command fire() {
         return sequential(
@@ -135,17 +145,27 @@ public class BlueSolo2Tip extends RobotOpMode {
     public Path ficy2() {
         return Paths.line(cy1, ficy2).constant(ficy2);
     }
+    public Path fi1R(){
+        return Paths.line(ficy2,fi1R).constant(fi1R);}
+
+    public Path fi1R2(){
+        return Paths.line(fi1R,fi1R2).constant(fi1R2);}
 
     public Path fi2p1() {
-        return Paths.line(ficy2, fi2p1).constant(fi2p1);
+        return Paths.line(fi1R2, fi2p1).constant(fi2p1);
     }
 
     public Path fi2() {
-        return Paths.line(fi2p1, fi2).constant(fi2);
+        return Paths.curve(start, fi2p1control1, fi2p1control2, fi2).constant(fi2);
     }
 
+    public Path fi2R(){
+        return Paths.line(fi2,fi2R).constant(fi2R);}
+    public Path fi2R2(){
+        return Paths.line(fi2R,fi2R2).constant(fi2R2);}
+
     public Path cy3p1() {
-        return Paths.line(fi2, cy3p1).constant(cy3p1);
+        return Paths.line(fi2R2, cy3p1).constant(cy3p1);
     }
 
     public Path cy3() {

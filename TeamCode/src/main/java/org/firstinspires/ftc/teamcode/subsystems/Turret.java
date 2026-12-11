@@ -24,8 +24,8 @@ public class Turret {
     // turret's offset from the robot's center along the robot's LATERAL axis (inches, +left)
     private static final double TURRET_OFFSET_LATERAL_IN = 0 * MM_TO_IN;
     private double turretAngleCWDeg;
-    private static final double TURRET_FORWARD_SERVO_POS = 0;
-    private static final double TURRET_TOTAL_TRAVEL_DEG = 250;
+    private static final double TURRET_FORWARD_SERVO_POS = (double)30/295;
+    private static final double TURRET_TOTAL_TRAVEL_DEG = 295;
     private static final boolean TURRET_CW_POSITIVE = false;
     private static final Pose TRACK_TARGET_DEFAULT = new Pose(71, 71, 0);
     private static final Pose RED_HIVE_GARDEN = new Pose(57, 52, 0);

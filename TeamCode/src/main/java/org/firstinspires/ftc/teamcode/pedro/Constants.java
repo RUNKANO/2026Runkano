@@ -24,7 +24,7 @@ public class Constants {
                 Controller primaryTranslationalLateral = Controller.proportional(0.48774374811599724);
                 Controller secondaryTranslationalLateral = Controller.proportional(0.18020828217588367);
 
-                c.maxVelocityConstraint.set(30.0);
+                c.maxVelocityConstraint.set(60.0);
 
                 c.forwardTranslational.set(Controller.piecewise(secondaryTranslationalForward).put(2.5, primaryTranslationalForward));
                 c.strafeTranslational.set(Controller.piecewise(secondaryTranslationalLateral).put(2.5, primaryTranslationalLateral));

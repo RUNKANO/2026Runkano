@@ -71,7 +71,7 @@ public class LM1TeleOp extends RobotOpMode {
             robot.intake.off().schedule();
         }
 
-        if(gamepad1.aWasPressed()) robot.turret.turretToPos(0.02);
+        if(gamepad1.aWasPressed()) robot.turret.turretToPos((double)30/295);
         if(gamepad1.xWasPressed()) robot.turret.turretToPos(1);
         if(gamepad1.yWasPressed()) robot.turret.toggleTracking();
         if(gamepad1.rightBumperWasPressed()) robot.flowerIntake.toggle.start();
