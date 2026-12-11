@@ -24,6 +24,8 @@ public class Constants {
                 Controller primaryTranslationalLateral = Controller.proportional(0.48774374811599724);
                 Controller secondaryTranslationalLateral = Controller.proportional(0.18020828217588367);
 
+                c.maxVelocityConstraint.set(30.0);
+
                 c.forwardTranslational.set(Controller.piecewise(secondaryTranslationalForward).put(2.5, primaryTranslationalForward));
                 c.strafeTranslational.set(Controller.piecewise(secondaryTranslationalLateral).put(2.5, primaryTranslationalLateral));
 
@@ -46,8 +48,8 @@ public class Constants {
     public static PinpointConfig localizerConfig = new PinpointConfig(c -> {
         c.name.set("pinpoint");
         c.podType.set(GoBildaPinpointDriver.GoBildaOdometryPods.goBILDA_4_BAR_POD);
-        c.xPodOffset.set(-6.105531707523376);
-        c.yPodOffset.set(2.1566297876553273);
+        c.xPodOffset.set(-4.0);
+        c.yPodOffset.set(-6.0);
         c.xPodDirection.set(GoBildaPinpointDriver.EncoderDirection.REVERSED);
         c.yPodDirection.set(GoBildaPinpointDriver.EncoderDirection.FORWARD);
         c.globalDistanceUnit.set(DistanceUnit.INCH);

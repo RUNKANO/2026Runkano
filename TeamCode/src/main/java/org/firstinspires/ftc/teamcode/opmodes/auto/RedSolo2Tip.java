@@ -1,6 +1,5 @@
 package org.firstinspires.ftc.teamcode.opmodes.auto;
 
-import com.pedropathing.follower.Follower;
 import com.pedropathing.ivy.Command;
 import com.pedropathing.ivy.Scheduler;
 import com.pedropathing.paths.interpolator.Interpolator;
@@ -23,7 +22,6 @@ import com.pedropathing.paths.Path;
 
 @Autonomous(name = "Red solo 2 tip", group = "League Meet 2")
 public class RedSolo2Tip extends RobotOpMode {
-    Follower follower;
     private final PoseFactory poseFactory = PoseFactory.degrees();
 
     private final Pose start = poseFactory.of(54.75, 7.75, 90);
@@ -46,31 +44,31 @@ public class RedSolo2Tip extends RobotOpMode {
                 instant(()->robot.turret.turretToPos((double)180/250)),
                 waitMs(700),
                 fire(),
-                follow(follower, gardP1()),
-                follow(follower, gard()),
+                follow(robot.turret.follower, gardP1()),
+                follow(robot.turret.follower, gard()),
                 waitMs(300),
                 instant(()->robot.turret.turretToPos((double)200/250)),
-                follow(follower, cy1p1()),
-                follow(follower, cy1()),
+                follow(robot.turret.follower, cy1p1()),
+                follow(robot.turret.follower, cy1()),
                 robot.flowerIntake.down(),
                 fire(),
-                follow(follower, ficy2()),
+                follow(robot.turret.follower, ficy2()),
                 waitMs(500),
                 fire(),
                 robot.intake.off(),
-                follow(follower, fi2p1()),
+                follow(robot.turret.follower, fi2p1()),
                 robot.intake.on(),
-                follow(follower, fi2()),
+                follow(robot.turret.follower, fi2()),
                 waitMs(1000),
                 robot.intake.off(),
-                follow(follower, cy3p1()),
+                follow(robot.turret.follower, cy3p1()),
                 robot.flowerIntake.up(),
-                follow(follower, cy3()),
+                follow(robot.turret.follower, cy3()),
                 fire(),
                 robot.intake.off(),
                 instant(robot.flywheel::turnOff),
-                follow(follower, parkp1()),
-                follow(follower, park())
+                follow(robot.turret.follower, parkp1()),
+                follow(robot.turret.follower, park())
         );
     }
     private Command fire() {
@@ -88,9 +86,9 @@ public class RedSolo2Tip extends RobotOpMode {
 
         robot.blocker.block();
 
-        follower = Constants.create(hardwareMap);
-        follower.setPose(start);
-        follower.update();
+        robot.turret.follower = Constants.create(hardwareMap);
+        robot.turret.follower.setPose(start);
+        robot.turret.follower.update();
 
     }
 
@@ -101,8 +99,8 @@ public class RedSolo2Tip extends RobotOpMode {
 
     @Override
     public void loop() {
-        Pose robotPose = follower.pose();
-        follower.update();
+        Pose robotPose = robot.turret.follower.pose();
+        robot.turret.follower.update();
         Scheduler.execute();
         telemetry.addData("X: ", robotPose.x());
         telemetry.addData("Y: ", robotPose.y());
@@ -111,7 +109,7 @@ public class RedSolo2Tip extends RobotOpMode {
 
     @Override
     public void stop() {
-        OpModeStorage.autonomousEndPose = follower.pose();
+        OpModeStorage.autonomousEndPose = robot.turret.follower.pose();
         OpModeStorage.red = false;
         //we can add any other end state things to OpModeStorage and then also save them at this point if we need any? Probably will be useful for turret position
     }

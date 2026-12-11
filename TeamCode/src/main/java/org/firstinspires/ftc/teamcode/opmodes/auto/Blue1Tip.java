@@ -1,6 +1,5 @@
 package org.firstinspires.ftc.teamcode.opmodes.auto;
 
-import com.pedropathing.follower.Follower;
 import com.pedropathing.ivy.Command;
 import com.pedropathing.ivy.Scheduler;
 import com.pedropathing.paths.interpolator.Interpolator;
@@ -23,7 +22,6 @@ import com.pedropathing.paths.Path;
 
 @Autonomous(name = "Blue 1 tip", group = "1 tips")
 public class Blue1Tip extends RobotOpMode {
-    Follower follower;
     private final PoseFactory poseFactory = PoseFactory.degrees();
 
     private final Pose start = poseFactory.of(86.75, 133.75, -90);
@@ -34,11 +32,11 @@ public class Blue1Tip extends RobotOpMode {
         return sequential(
                 instant(() -> robot.flywheel.setTarget(2240)),
                 instant(robot.flywheel::turnOn),
-                instant(()->robot.turret.turretToPos(.98)),
+                instant(()->robot.turret.turretToPos(.02)),
                 waitMs(2000),
                 fire(),
-                follow(follower, path1()),
-                follow(follower, path2()),
+                follow(robot.turret.follower, path1()),
+                follow(robot.turret.follower, path2()),
                 instant(robot.flywheel::turnOff)
         );
     }
@@ -57,9 +55,9 @@ public class Blue1Tip extends RobotOpMode {
 
         robot.blocker.block();
 
-        follower = Constants.create(hardwareMap);
-        follower.setPose(start);
-        follower.update();
+        robot.turret.follower = Constants.create(hardwareMap);
+        robot.turret.follower.setPose(start);
+        robot.turret.follower.update();
 
     }
 
@@ -70,13 +68,13 @@ public class Blue1Tip extends RobotOpMode {
 
     @Override
     public void loop() {
-        follower.update();
+        robot.turret.follower.update();
         Scheduler.execute();
     }
 
     @Override
     public void stop() {
-        OpModeStorage.autonomousEndPose = follower.pose();
+        OpModeStorage.autonomousEndPose = robot.turret.follower.pose();
         OpModeStorage.red = false;
         //we can add any other end state things to OpModeStorage and then also save them at this point if we need any? Probably will be useful for turret position
     }

@@ -68,8 +68,8 @@ public class Intake {
         intakeMotor2.setVelocity(power*2500);
     }
     public void firePower(double power){
-        intakeMotor1.setVelocity(power*2000);
-        intakeMotor2.setVelocity(power*2000);
+        intakeMotor1.setVelocity(power*1500);
+        intakeMotor2.setVelocity(power*1500);
     }
     public void reversePower(double power){
         intakeMotor1.setVelocity(power*2500);

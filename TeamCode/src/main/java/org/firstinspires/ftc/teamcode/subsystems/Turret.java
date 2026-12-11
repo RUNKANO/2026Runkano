@@ -20,7 +20,7 @@ public class Turret {
     private final Telemetry telemetry;
     private static final double MM_TO_IN = 1.0 / 25.4;
     // turret's offset from the robot's center along the robot's FORWARD axis (inches, +forward)
-    private static final double TURRET_OFFSET_FORWARD_IN = -25 * MM_TO_IN;
+    private static final double TURRET_OFFSET_FORWARD_IN = 0 * MM_TO_IN;
     // turret's offset from the robot's center along the robot's LATERAL axis (inches, +left)
     private static final double TURRET_OFFSET_LATERAL_IN = 0 * MM_TO_IN;
     private double turretAngleCWDeg;
@@ -28,12 +28,12 @@ public class Turret {
     private static final double TURRET_TOTAL_TRAVEL_DEG = 250;
     private static final boolean TURRET_CW_POSITIVE = false;
     private static final Pose TRACK_TARGET_DEFAULT = new Pose(71, 71, 0);
-    private static final Pose RED_HIVE_GARDEN = new Pose(62, 52, 0);
-    private static final Pose RED_HIVE_FLOWER = new Pose(62, 88, 0);
-    private static final Pose BLUE_HIVE_GARDEN = new Pose(88, 52, 0);
-    private static final Pose BLUE_HIVE_FLOWER = new Pose(88, 88, 0);
-    private static final Pose RELOCALIZATION_RED_GARDEN = new Pose(9, 9, Math.toRadians(270));
-    private static final Pose RELOCALIZATION_BLUE_GARDEN = new Pose(135, 135, Math.toRadians(90));
+    private static final Pose RED_HIVE_GARDEN = new Pose(57, 52, 0);
+    private static final Pose RED_HIVE_FLOWER = new Pose(57, 88, 0);
+    private static final Pose BLUE_HIVE_GARDEN = new Pose(85, 52, 0);
+    private static final Pose BLUE_HIVE_FLOWER = new Pose(85, 88, 0);
+    private static final Pose RELOCALIZATION_RED_GARDEN = new Pose(8, 8, Math.toRadians(270));
+    private static final Pose RELOCALIZATION_BLUE_GARDEN = new Pose(136, 136, Math.toRadians(90));
     private double trackTargetX;
     private double trackTargetY;
     public Pose trackTarget = TRACK_TARGET_DEFAULT;
